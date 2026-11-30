@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="dark">
+        <title>До оттепели</title>
+        <style>
+            * {
+                box-sizing: border-box
+            }
+
+            :root {
+                color-scheme: dark;
+                --ink: #d8d9ce;
+                --muted: #8c9185;
+                --accent: #bcc5a4;
+                --edge: #41473d
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                min-height: 100svh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                background: radial-gradient(ellipse at 50% 43%,#242922 0%,#111510 46%,#080a08 85%);
+                color: var(--ink);
+                font-family: Georgia,'Times New Roman',serif;
+            }
+
+            body:before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                opacity: .13;
+                background: repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#000 4px,#000 5px);
+            }
+
+            main {
+                position: relative;
+                width: min(100%,510px);
+                padding: clamp(28px,7vw,60px);
+                border: 1px solid var(--edge);
+                background: #10140fe0;
+                box-shadow: 0 24px 100px #0009;
+            }
+
+            main:before,main:after {
+                content: '';
+                position: absolute;
+                width: 17px;
+                height: 17px;
+                pointer-events: none;
+                border-color: var(--accent);
+                border-style: solid;
+            }
+
+            main:before {
+                top: -1px;
+                left: -1px;
+                border-width: 1px 0 0 1px
+            }
+
+            main:after {
+                right: -1px;
+                bottom: -1px;
+                border-width: 0 1px 1px 0
+            }
+
+            .riddle {
+                margin: 0 0 48px;
+                text-align: center;
+                font-size: clamp(21px,5vw,33px);
+                line-height: 1.6;
+                font-weight: 400;
+                letter-spacing: .015em;
+            }
+
+            .riddle span {
+                display: block;
+            }
+
+            form {
+                border-top: 1px solid #363c33;
+                padding-top: 26px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 10px;
+                color: var(--muted);
+                font-family: system-ui,sans-serif;
+                font-size: 14px;
+            }
+
+            .entry {
+                display: flex;
+                gap: 8px;
+            }
+
+            input,button {
+                font: inherit;
+                border-radius: 0;
+                min-height: 46px;
+            }
+
+            input {
+                flex: 1;
+                min-width: 0;
+                width: 100%;
+                color: var(--ink);
+                background: #0a0d09;
+                border: 1px solid var(--edge);
+                padding: 10px 13px;
+                font-family: system-ui,sans-serif;
+                outline: none;
+            }
+
+            input:focus {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 1px var(--accent)
+            }
+
+            button {
+                border: 1px solid #6b745f;
+                color: #d9dfca;
+                background: #292f24;
+                padding: 10px 17px;
+                cursor: pointer;
+                font-family: system-ui,sans-serif;
+                font-size: 13px;
+            }
+
+            button:hover {
+                background: #373f30
+            }
+
+            button:disabled {
+                opacity: .55;
+                cursor: wait
+            }
+
+            button:focus-visible,a:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 4px
+            }
+
+            #status {
+                min-height: 22px;
+                margin: 14px 0 0;
+                font: 13px/1.5 system-ui,sans-serif;
+                color: #c39e91;
+            }
+
+            #result {
+                margin: 8px 0 0;
+                padding: 16px 0 0;
+                border-top: 1px solid #363c33;
+                font: 14px/1.6 system-ui,sans-serif;
+            }
+
+            #result a {
+                color: #d4dfbb;
+                text-underline-offset: 4px;
+                overflow-wrap: anywhere;
+            }
+
+            /* Crooked picture and the existing camel note; no extra journal text. */
+            .camel-scrap {
+                position: fixed;
+                left: 20px;
+                bottom: 24px;
+                z-index: 2;
+                width: 226px;
+                padding: 9px 10px 12px;
+                background: #d9d3c4;
+                border: 1px solid #8f8978;
+                box-shadow: 5px 7px 18px #0008;
+                transform: rotate(-6deg);
+                transform-origin: 40% 80%;
+            }
+            .camel-scrap img {
+                display: block;
+                width: 100%;
+                height: auto;
+                filter: grayscale(1);
+            }
+            .camel-scrap p {
+                margin: 9px 0 0;
+                color: #313029;
+                font: 13px/1.35 Georgia, 'Times New Roman', serif;
+            }
+            @media(max-width: 1190px) {
+                body { display: block; }
+                main { margin: 35px auto 0; }
+                .camel-scrap {
+                    position: relative;
+                    left: auto;
+                    bottom: auto;
+                    width: min(226px, 75vw);
+                    margin: 32px auto 45px;
+                }
+            }
+
+            [hidden] {
+                display: none!important
+            }
+
+            @media(max-width: 340px) {
+                .entry {
+                    flex-direction:column
+                }
+
+                button {
+                    width: 100%
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1 class="riddle">
+                <span>Жук ищёт туман</span>
+                <span>Седьмой четверг</span>
+            </h1>
+            <form id="gate" autocomplete="off">
+                <label for="guess">Ответ:</label>
+                <div class="entry">
+                    <input id="guess" type="text" required spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status">
+                    <button id="check" type="submit">Проверить</button>
+                </div>
+                <p id="status" role="status" aria-live="polite"></p>
+                <div id="result" hidden>
+                    <a id="next" target="_blank" rel="noopener noreferrer"></a>
+                </div>
+            </form>
+            <noscript>Для проверки ответа необходимо включить JavaScript.</noscript>
+        </main>
+        <aside class="camel-scrap">
+            <img src="bed-bug.webp" alt="Старинная чёрно-белая иллюстрация жука на кровати." width="200" height="200" loading="lazy">
+            <p>Верблюд признан угрозой популяции, но не решению загадки.</p>
+        </aside>
+        <script>
+            ( () => {
+                'use strict';
+                const $ = x => document.getElementById(x)
+                  , g = $('gate')
+                  , i = $('guess')
+                  , b = $('check')
+                  , s = $('status')
+                  , r = $('result')
+                  , a = $('next');
+                let w = null;
+                const packed = 'KGFzeW5jIGZ1bmN0aW9uIHcoKXsKY29uc3QgYT1bIm1GYmhIU3U4REVwd1Y4elV4ZWpDOTQySGhDaVFhb0cxeGRrRHNEam9HRUk9IiwibTRUVE9Mc1ByTjRtaTFobVBURUUwazVGOGxBSFBFU0dmQVpXZHI5bGxCOD0iLCI0dGJwY1VTNmlyNlIwTVNkMEhpVHZpNmxnczFPeTZZQ282b08rbWFTZTRicmw5eFVtdWdZeG1BOGhHenp5ZGhlNUpROHdYb2FreVF2amlmbTlnSHVvTTkwb242c2RSRnJZa2lHUFdiYnk3b1ZXLzhoMmVPYzlzRER6NmU5bE9rd3dFQy9CcG1wYjdhYWcrcFZVZFUyLzdYd2xXaFl5aXZ4dExIMFFJL0pOU0x0Ri9TVXVzdnprNlJ4RFZDVlVidHh2WGE4UE5qaHRIWT0iLCJEVytSUDNvdC9WWlpBbnVPeTlINHVzV2QzbUNJZDRmR3kzS3pQOEZ4dFhHV1NxMW9ybXdZUXpFejloSzB5azVGQ1QxZW1jSWVnU0tJR0gzaGp4enFhaGp1V3Y3dzZRejdVc050ZFovL0xRMEIrcGI1QjVybGZWK2U5SUw4MEZiZG1LMkFDYWxWV3RqMFRHL25McW9scGxGTUFTRWFvdHk0dVFIWDZtTERaNURrN1JYNU8rY0dTVG1KUjlUSGhGNkI5ZHVuZUh5OU1ITT0iLCJ5dXEySGlmMzBDOUFUQTJiL0c0a1B0WW0rL2h1Wll3TUgrYkRxbTBpdGQ5ZmFiUFVFOTB3OUlLQnVGelVVQjdGRC95blBpY0pmQXRFSTJpc01GalEyQTVEN0tRRy8rdTRoUDdZRkVmVGpMSGxZcllNdGJPL1dCK1ZRQTlVcERZWitUcmZxVDNvSmhNN2hYcGUwa0I3SEtnRUt6dHJMbDZWenlVNzJNa3NDNW0wWmQxUXUvNlc1NGRYMGFORXVvc0tEekg1dG54aU5tQT0iLCJUWWtkWGN1cGJ6cUZ5VVRUL0x6WEFzVFQvQ28zV2xuUmZralMrL2kzbjd3ZCttWTBiVi9TdnVjRFZ6Q1hUbHZlbTFhamR5aVlFaHIyai9oY3EydHBOUGNRNERPdDd1VVFTV3J4em0xSU9DRExaeGVSQnQ4NHpEZDRBZ3JqbE1aQW5vbEEwSjV0R2hBOWVvMEdDK0VCUzJ2a2IxeXZLaXQ2L2ZYWGZuakVYcjd4bk5Za2JMOFNyZW5sM3J1WkpWOHlHbitaVTV0TWNpOD0iLCI5YkZGY0hHQktsVWZJZFEvMjIyOE5HaE9lQy9UTVk2dnJiUEdLU1NLNzVaYjg5ejBPWTczUFVwb3g2SFpJYXc2YlRFMWc5U3lmNUNYbzh2SDVtWTVRQStOOHduTDE4R0N3NzRsaC91SGFCT1Zaak9aekcwNGZzSGljekxMbkVJSG9RV0Y5ZGpXSXF5QTdGUUZ6TEljMzFSWGxPZ212L3RoZGkwUjJPcGltY3FveiswWGc5U1FGa1RLNDhVR3dvUG9DNFljYmQ3aGMrZz0iLCJFbWRCYkxPbnpLUERIRjFjeXMzUnB0MXdIdHJZYktvQnhUQTNkTDhHc3FJNzg5cWNXV0FBQmk1SHJkbEpyOGJWWi9LSXBQMk5CMGZlMHNBSFlNdmU0ZGZNNGduS3Y3YVI2VWIyZWNFRHR2SnMvWXN3bnQ5T05EbWNzV2hmcWVCUStYUkJ6V3ZNZ2N4YS9YL2JTcVVDUGNCbUVHbGxNaGI3UEdnQXJlWmdpOXV2cUVJMnNLQlMwS28yNWFXN2xYTU94UzJrL3RSSGFYaz0iLCJScXoxTmR1SHhocS9NQ0gzRUV1MUZMK2xFb0dVd0tVaUs2aGhlenJXRDRLTUJsMkdWM0trRC8yb2FkK0VPbVFZUW41S1Y0cXp2SURtU2wyZGVNQzVjbDRRVzlKb250dnpZNUhMWnliRUt1SmY4dXlzckFjNkN6L1gzclFlOFV1OXJBTnJrR2l5MTVwRmdKTEhnRXA3WU90U2JrMzhpM0c2MndXajBOOG5LTzFJSFZraDlVTEVMV2M1aDEvSC9xMzc3V09VMGVQL1VwYz0iXSxiPXM9PlVpbnQ4QXJyYXkuZnJvbShhdG9iKHMpLGM9PmMuY2hhckNvZGVBdCgwKSksYz1jcnlwdG8uc3VidGxlLGQ9bmV3IFRleHRFbmNvZGVyKCksZT0oeCxuKT0+KHg8PG4pfCh4Pj4+KDMyLW4pKTsKYXN5bmMgZnVuY3Rpb24gZihwLHMsbixsKXtjb25zdCBrPWF3YWl0IGMuaW1wb3J0S2V5KCdyYXcnLHAsJ1BCS0RGMicsZmFsc2UsWydkZXJpdmVCaXRzJ10pO3JldHVybiBuZXcgVWludDhBcnJheShhd2FpdCBjLmRlcml2ZUJpdHMoe25hbWU6J1BCS0RGMicsaGFzaDonU0hBLTI1Nicsc2FsdDpzLGl0ZXJhdGlvbnM6bn0sayxsKjgpKX0KZnVuY3Rpb24gZyh4LHope3ouc2V0KHgpO2ZvcihsZXQgaT0wO2k8ODtpKz0yKXsKels0XV49ZSh6WzBdK3pbMTJdLDcpO3pbOF1ePWUoels0XSt6WzBdLDkpO3pbMTJdXj1lKHpbOF0rels0XSwxMyk7elswXV49ZSh6WzEyXSt6WzhdLDE4KTsKels5XV49ZSh6WzVdK3pbMV0sNyk7elsxM11ePWUoels5XSt6WzVdLDkpO3pbMV1ePWUoelsxM10rels5XSwxMyk7els1XV49ZSh6WzFdK3pbMTNdLDE4KTsKelsxNF1ePWUoelsxMF0rels2XSw3KTt6WzJdXj1lKHpbMTRdK3pbMTBdLDkpO3pbNl1ePWUoelsyXSt6WzE0XSwxMyk7elsxMF1ePWUoels2XSt6WzJdLDE4KTsKelszXV49ZSh6WzE1XSt6WzExXSw3KTt6WzddXj1lKHpbM10relsxNV0sOSk7elsxMV1ePWUoels3XSt6WzNdLDEzKTt6WzE1XV49ZSh6WzExXSt6WzddLDE4KTsKelsxXV49ZSh6WzBdK3pbM10sNyk7elsyXV49ZSh6WzFdK3pbMF0sOSk7elszXV49ZSh6WzJdK3pbMV0sMTMpO3pbMF1ePWUoelszXSt6WzJdLDE4KTsKels2XV49ZSh6WzVdK3pbNF0sNyk7els3XV49ZSh6WzZdK3pbNV0sOSk7els0XV49ZSh6WzddK3pbNl0sMTMpO3pbNV1ePWUoels0XSt6WzddLDE4KTsKelsxMV1ePWUoelsxMF0rels5XSw3KTt6WzhdXj1lKHpbMTFdK3pbMTBdLDkpO3pbOV1ePWUoels4XSt6WzExXSwxMyk7elsxMF1ePWUoels5XSt6WzhdLDE4KTsKelsxMl1ePWUoelsxNV0relsxNF0sNyk7elsxM11ePWUoelsxMl0relsxNV0sOSk7elsxNF1ePWUoelsxM10relsxMl0sMTMpO3pbMTVdXj1lKHpbMTRdK3pbMTNdLDE4KTsKfWZvcihsZXQgaT0wO2k8MTY7aSsrKXhbaV0rPXpbaV19CmFzeW5jIGZ1bmN0aW9uIGgocCxzKXtjb25zdCByPTgsbj0xPDwxNyxtPTMyKnIscmF3PWF3YWl0IGYocCxzLDEsbSo0KSx4PW5ldyBVaW50MzJBcnJheShtKSx5PW5ldyBVaW50MzJBcnJheShtKSx2PW5ldyBVaW50MzJBcnJheShuKm0pLHQ9bmV3IFVpbnQzMkFycmF5KDE2KSx6PW5ldyBVaW50MzJBcnJheSgxNiksZHY9bmV3IERhdGFWaWV3KHJhdy5idWZmZXIpO2ZvcihsZXQgaT0wO2k8bTtpKyspeFtpXT1kdi5nZXRVaW50MzIoaSo0LHRydWUpOwpmdW5jdGlvbiBqKCl7Zm9yKGxldCBxPTA7cTwxNjtxKyspdFtxXT14W20tMTYrcV07Zm9yKGxldCBpPTA7aTwyKnI7aSsrKXtmb3IobGV0IHE9MDtxPDE2O3ErKyl0W3FdXj14W2kqMTYrcV07Zyh0LHopO2xldCB1PSgoaT4+PjEpKyhpJjEpKnIpKjE2O3kuc2V0KHQsdSl9eC5zZXQoeSl9CmZvcihsZXQgaT0wO2k8bjtpKyspe3Yuc2V0KHgsaSptKTtqKCl9Zm9yKGxldCBpPTA7aTxuO2krKyl7bGV0IG89KHhbbS0xNl0mKG4tMSkpKm07Zm9yKGxldCBxPTA7cTxtO3ErKyl4W3FdXj12W28rcV07aigpfWZvcihsZXQgaT0wO2k8bTtpKyspZHYuc2V0VWludDMyKGkqNCx4W2ldLHRydWUpO3JldHVybiBmKHAscmF3LDEsMzIpfQphc3luYyBmdW5jdGlvbiBrKGtleSxpdixjdCl7Y29uc3QgbD1hd2FpdCBjLmltcG9ydEtleSgncmF3JyxrZXkse25hbWU6J0FFUy1HQ00nfSxmYWxzZSxbJ2RlY3J5cHQnXSk7cmV0dXJuIG5ldyBVaW50OEFycmF5KGF3YWl0IGMuZGVjcnlwdCh7bmFtZTonQUVTLUdDTScsaXZ9LGwsY3QpKX0KCmZ1bmN0aW9uIG5vcm1hbGl6ZSh2KXsKIHY9di5ub3JtYWxpemUoJ05GS0MnKS50b0xvY2FsZUxvd2VyQ2FzZSgncnUnKS5yZXBsYWNlKC/RkS9nLCfQtScpLnJlcGxhY2UoL9GG0Y/Rgi9nLCfRhtCw0YInKS50cmltKCkucmVwbGFjZSgvXHMrL2csJyAnKTsKIGNvbnN0IG1vbnRocz0n0Y/QvdCy0LDRgNGMINGP0L3QstCw0YDRj3zRhNC10LLRgNCw0LvRjCDRhNC10LLRgNCw0LvRj3zQvNCw0YDRgiDQvNCw0YDRgtCwfNCw0L/RgNC10LvRjCDQsNC/0YDQtdC70Y980LzQsNC5INC80LDRj3zQuNGO0L3RjCDQuNGO0L3Rj3zQuNGO0LvRjCDQuNGO0LvRj3zQsNCy0LPRg9GB0YIg0LDQstCz0YPRgdGC0LB80YHQtdC90YLRj9Cx0YDRjCDRgdC10L3RgtGP0LHRgNGPfNC+0LrRgtGP0LHRgNGMINC+0LrRgtGP0LHRgNGPfNC90L7Rj9Cx0YDRjCDQvdC+0Y/QsdGA0Y980LTQtdC60LDQsdGA0Ywg0LTQtdC60LDQsdGA0Y8nLnNwbGl0KCd8JykubWFwKHg9Pnguc3BsaXQoJyAnKSk7CiBjb25zdCBvcmQ9J9C/0LXRgNCy0L7Qs9C+INCy0YLQvtGA0L7Qs9C+INGC0YDQtdGC0YzQtdCz0L4g0YfQtdGC0LLQtdGA0YLQvtCz0L4g0L/Rj9GC0L7Qs9C+INGI0LXRgdGC0L7Qs9C+INGB0LXQtNGM0LzQvtCz0L4g0LLQvtGB0YzQvNC+0LPQviDQtNC10LLRj9GC0L7Qs9C+INC00LXRgdGP0YLQvtCz0L4g0L7QtNC40L3QvdCw0LTRhtCw0YLQvtCz0L4g0LTQstC10L3QsNC00YbQsNGC0L7Qs9C+INGC0YDQuNC90LDQtNGG0LDRgtC+0LPQviDRh9C10YLRi9GA0L3QsNC00YbQsNGC0L7Qs9C+INC/0Y/RgtC90LDQtNGG0LDRgtC+0LPQviDRiNC10YHRgtC90LDQtNGG0LDRgtC+0LPQviDRgdC10LzQvdCw0LTRhtCw0YLQvtCz0L4g0LLQvtGB0LXQvNC90LDQtNGG0LDRgtC+0LPQviDQtNC10LLRj9GC0L3QsNC00YbQsNGC0L7Qs9C+INC00LLQsNC00YbQsNGC0L7Qs9C+Jy5zcGxpdCgnICcpOwogY29uc3QgY2FyZD0n0L7QtNC40L0g0LTQstCwINGC0YDQuCDRh9C10YLRi9GA0LUg0L/Rj9GC0Ywg0YjQtdGB0YLRjCDRgdC10LzRjCDQstC+0YHQtdC80Ywg0LTQtdCy0Y/RgtGMINC00LXRgdGP0YLRjCDQvtC00LjQvdC90LDQtNGG0LDRgtGMINC00LLQtdC90LDQtNGG0LDRgtGMINGC0YDQuNC90LDQtNGG0LDRgtGMINGH0LXRgtGL0YDQvdCw0LTRhtCw0YLRjCDQv9GP0YLQvdCw0LTRhtCw0YLRjCDRiNC10YHRgtC90LDQtNGG0LDRgtGMINGB0LXQvNC90LDQtNGG0LDRgtGMINCy0L7RgdC10LzQvdCw0LTRhtCw0YLRjCDQtNC10LLRj9GC0L3QsNC00YbQsNGC0Ywg0LTQstCw0LTRhtCw0YLRjCcuc3BsaXQoJyAnKTsKIGNvbnN0IHVuaXRzPW9yZC5zbGljZSgwLDkpLGN1PWNhcmQuc2xpY2UoMCw5KTtmb3IobGV0IGo9MDtqPDk7aisrKXtvcmQucHVzaCgn0LTQstCw0LTRhtCw0YLRjCAnK3VuaXRzW2pdKTtjYXJkLnB1c2goJ9C00LLQsNC00YbQsNGC0YwgJytjdVtqXSl9b3JkLnB1c2goJ9GC0YDQuNC00YbQsNGC0L7Qs9C+Jywn0YLRgNC40LTRhtCw0YLRjCDQv9C10YDQstC+0LPQvicpO2NhcmQucHVzaCgn0YLRgNC40LTRhtCw0YLRjCcsJ9GC0YDQuNC00YbQsNGC0Ywg0L7QtNC40L0nKTsKIGNvbnN0IGRheT14PT57bGV0IG47aWYoL15cZHsxLDJ9KD86LT8oPzrQs9C+fNC1fNC+0LUpKT8kLy50ZXN0KHgpKW49cGFyc2VJbnQoeCwxMCk7ZWxzZXtuPW9yZC5pbmRleE9mKHgpKzE7aWYoIW4pbj1jYXJkLmluZGV4T2YoeCkrMTtpZighbiluPW9yZC5maW5kSW5kZXgoeT0+eS5yZXBsYWNlKC/QvtCz0L4kLywn0L7QtScpLnJlcGxhY2UoL9C10LPQviQvLCfQtdC1Jyk9PT14KSsxO31yZXR1cm4gbj49MSYmbjw9MzE/bjowfTsKIGxldCBudW1lcmljPXYubWF0Y2goL14oXGR7MSwyfSlbLlwvIC1dKFxkezEsMn0pJC8pO2lmKG51bWVyaWMpe2xldCBuPStudW1lcmljWzFdLG09K251bWVyaWNbMl07aWYobj49MSYmbjw9MzEmJm0+PTEmJm08PW1vbnRocy5sZW5ndGgpcmV0dXJuIG4rJy8nK219CiBmb3IobGV0IGo9MDtqPG1vbnRocy5sZW5ndGg7aisrKWZvcihjb25zdCBtb250aCBvZiBtb250aHNbal0pe2xldCB0O2lmKHYuc3RhcnRzV2l0aChtb250aCsnICcpKXQ9di5zbGljZShtb250aC5sZW5ndGgrMSk7ZWxzZSBpZih2LmVuZHNXaXRoKCcgJyttb250aCkpdD12LnNsaWNlKDAsLW1vbnRoLmxlbmd0aC0xKTtlbHNlIGNvbnRpbnVlO2NvbnN0IG49ZGF5KHQpO2lmKG4pcmV0dXJuIG4rJy8nKyhqKzEpfQogY29uc3Qgc3RhbmRhbG9uZT1kYXkodik7CiBpZihzdGFuZGFsb25lKXJldHVybiBTdHJpbmcoc3RhbmRhbG9uZSk7CiByZXR1cm4gdjsKfQoKc2VsZi5vbm1lc3NhZ2U9YXN5bmMgKHtkYXRhfSk9Pnt0cnl7Y29uc3QgcD1kLmVuY29kZShub3JtYWxpemUoZGF0YSkpLHE9YXdhaXQgaChwLGIoYVswXSkpLHM9YXdhaXQgZihxLGIoYVsxXSksMTgwMDAwMCw2NCk7bGV0IG91dD1udWxsO2Zvcihjb25zdCBpdGVtIG9mIGEuc2xpY2UoMikpe2NvbnN0IHo9YihpdGVtKTt0cnl7Y29uc3QgeD1hd2FpdCBrKHMuc2xpY2UoMCwzMiksei5zbGljZSgwLDEyKSx6LnNsaWNlKDEyKSk7Y29uc3QgeT1hd2FpdCBrKHMuc2xpY2UoMzIpLHguc2xpY2UoMCwxMikseC5zbGljZSgxMikpO2NvbnN0IG49KHlbMF08PDgpfHlbMV07aWYobj4wJiZuPD15Lmxlbmd0aC0yKXtvdXQ9bmV3IFRleHREZWNvZGVyKCd1dGYtOCcse2ZhdGFsOnRydWV9KS5kZWNvZGUoeS5zbGljZSgyLDIrbikpfX1jYXRjaHt9fXNlbGYucG9zdE1lc3NhZ2Uoe29rOiEhb3V0LHZhbHVlOm91dH0pfWNhdGNoe3NlbGYucG9zdE1lc3NhZ2Uoe2Vycm9yOnRydWV9KX19Owp9CikoKTs=';
+            
+                const MINECRAFT_GATE_URL = 'https://avalorn-gate.duckdns.org:25989/arg/website/open';
+                async function notifyMinecraft(answer) {
+                    if (!MINECRAFT_GATE_URL) {
+                        s.textContent = 'Ответ принят. Связь с Minecraft пока не настроена.';
+                        return;
+                    }
+                    try {
+                        const target = new URL(MINECRAFT_GATE_URL);
+                        if (target.protocol !== 'https:' || target.pathname !== '/arg/website/open')
+                            throw new Error('Адрес подключения должен использовать HTTPS');
+                        s.textContent = 'Ответ принят. Открываю проход в Minecraft…';
+                        const response = await fetch(target.href, {
+                            method: 'POST',
+                            mode: 'cors',
+                            credentials: 'omit',
+                            redirect: 'error',
+                            cache: 'no-store',
+                            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                            body: answer
+                        });
+                        const result = await response.json();
+                        if (response.ok && (result.status === 'opened' || result.status === 'already_open')) {
+                            s.textContent = 'Ответ принят. Проход в Minecraft открыт.';
+                        } else if (result.status === 'player_not_at_final_puzzle') {
+                            s.textContent = 'Ответ принят. Сначала дойди до финальной комнаты Minecraft, оставаясь в игре.';
+                        } else if (result.status === 'gate_unavailable') {
+                            s.textContent = 'Ответ принят. Проход пока недоступен на Minecraft-сервере.';
+                        } else {
+                            s.textContent = 'Ответ принят, но Minecraft отклонил открытие прохода.';
+                        }
+                    } catch (error) {
+                        s.textContent = 'Ответ принят, но Minecraft недоступен. Проверь HTTPS-адрес, сертификат и порт.';
+                    }
+                }
+                function finish(t) {
+                    s.textContent = t;
+                    b.disabled = false;
+                    if (w) {
+                        w.terminate();
+                        w = null
+                    }
+                }
+                g.addEventListener('submit', async e => {
+                    e.preventDefault();
+                    if (w)
+                        return;
+                    r.hidden = true;
+                    a.removeAttribute('href');
+                    a.textContent = '';
+                    const v = i.value.trim();
+                    if (!v) {
+                        s.textContent = 'Введите ответ.';
+                        return
+                    }
+                    if (!globalThis.crypto?.subtle || !globalThis.Worker) {
+                        s.textContent = 'Откройте страницу в современном браузере через HTTPS.';
+                        return
+                    }
+                    b.disabled = true;
+                    s.textContent = 'Проверка…';
+                   
+                    try {
+                        const bytes = new TextEncoder().encode(v.normalize('NFKC').toLocaleLowerCase('ru'));
+                        const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), x => x.toString(16).padStart(2, '0')).join('');
+                        if (hash === '1809edacc5730e92f89a8b6a5e01d2f6d3a656f504e6153e52b51432e61f3721') {
+                            b.disabled = false;
+                            void notifyMinecraft(v);
+                            return;
+                        }
+                    } catch {
+                        finish('Не удалось проверить ответ.');
+                        return;
+                    }
+                    try {
+                        const u = URL.createObjectURL(new Blob([new TextDecoder().decode(Uint8Array.from(atob(packed), x => x.charCodeAt(0)))],{
+                            type: 'text/javascript'
+                        }));
+                        try {
+                            w = new Worker(u)
+                        } finally {
+                            URL.revokeObjectURL(u)
+                        }
+                        w.onmessage = ({data: d}) => {
+                            if (d.error) {
+                                finish('Не удалось выполнить проверку. Попробуйте другой браузер.');
+                                return
+                            }
+                            if (d.ok) {
+                                try {
+                                    const x = new URL(d.value);
+                                    if (x.protocol !== 'https:')
+                                        throw Error();
+                                    a.href = x.href;
+                                    a.textContent = x.href;
+                                    r.hidden = false;
+                                    finish('Ответ принят.');
+                                    return
+                                } catch {}
+                            }
+                            finish('Неверный ответ.')
+                        }
+                        ;
+                        w.onerror = () => finish('Не удалось выполнить проверку. Попробуйте другой браузер.');
+                        w.postMessage(v)
+                    } catch {
+                        finish('Не удалось запустить проверку.')
+                    }
+                }
+                )
+            }
+            )();
+        </script>
+    </body>
+</html>
