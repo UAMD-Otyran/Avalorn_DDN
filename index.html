@@ -206,9 +206,7 @@
             }
 
             .stage-portal { position:fixed; z-index:3; right:clamp(18px,3vw,46px); top:50%; transform:translateY(-50%) rotate(1deg); width:min(275px,26vw); padding:22px 20px; border:1px solid #6d745f; background:#11170fee; box-shadow:0 15px 50px #000a; text-align:center; }
-            .stage-portal .stage-label { margin:0 0 15px; color:#a9b59d; font:12px/1.5 system-ui,sans-serif; letter-spacing:.04em; }
             .stage-portal button { width:100%; font-size:13px; }
-            .stage-portal .stage-feedback { font:12px/1.5 system-ui,sans-serif; color:#b3bda9; margin:11px 0 0; }
             @media(max-width:1190px) { .stage-portal { position:relative; right:auto; top:auto; transform:rotate(.5deg); width:min(100%,510px); margin:26px auto 32px; } }
             [hidden] {
                 display: none!important
@@ -249,9 +247,7 @@
             <p>Верблюд признан угрозой популяции, но не решению загадки.</p>
         </aside>
         <section class="stage-portal" id="stagePortal" hidden>
-            <p class="stage-label">Связь установлена. Точка перехода обнаружена.</p>
-            <button id="stageEnter" type="button">Войти</button>
-            <p class="stage-feedback" id="stageFeedback" role="status" aria-live="polite"></p>
+            <button id="stageEnter" type="button">Нажми кнопку</button>
         </section>
         <script>
             ( () => {
@@ -383,7 +379,6 @@
                 'use strict';
                 const root = document.getElementById('stagePortal');
                 const button = document.getElementById('stageEnter');
-                const feedback = document.getElementById('stageFeedback');
                 const base = 'https://avalorn-gate.duckdns.org:25989/arg/website/';
                 let busy = false;
                 async function refresh() {
@@ -401,7 +396,6 @@
                     if (busy) return;
                     busy = true;
                     button.disabled = true;
-                    feedback.textContent = 'Перенос...';
                     try {
                         const response = await fetch(base + 'stage-enter', {
                             method:'POST', mode:'cors', credentials:'omit',
@@ -410,11 +404,10 @@
                         });
                         const result = await response.json();
                         if (response.ok && result.status === 'teleported') {
-                            feedback.textContent = 'Переход выполнен.';
                             root.hidden = true;
-                        } else feedback.textContent = 'Встаньте на указанную точку в Minecraft.';
+                        }
                     } catch {
-                        feedback.textContent = 'Нет связи с сервером.';
+                        root.hidden = true;
                     } finally {
                         busy = false;
                         button.disabled = false;
